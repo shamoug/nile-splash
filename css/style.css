@@ -1,0 +1,51 @@
+/* Nile Splash: menus. Fonts are bundled, nothing is loaded from the internet. */
+@font-face { font-family: 'Baloo'; src: url('../fonts/baloo-bhaijaan-2-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 400 800; font-display: block; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Baloo'; src: url('../fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2') format('woff2-variations'); font-weight: 400 800; font-display: block; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Cairo'; src: url('../fonts/cairo-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 200 1000; font-display: block; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cairo'; src: url('../fonts/cairo-arabic-wght-normal.woff2') format('woff2-variations'); font-weight: 200 1000; font-display: block; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+
+:root { --ink: #2b1d33; --paper: #fff7e6; --sand: #f1dcae; --teal: #12a5a0; --teal-d: #0b7f7b; --amber: #ffb703; --coral: #ff4d6d; --muted: #7a6a72; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #ead6a6; font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#hud { pointer-events: none; }
+body.playing #stage { cursor: none; }
+
+.screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; z-index: 5; }
+.screen.show { display: flex; }
+#menu { justify-content: flex-start; padding-left: clamp(24px, 6vw, 110px); background: linear-gradient(90deg, rgba(43, 29, 51, .5), rgba(43, 29, 51, .08) 58%, transparent); }
+#pause, #result, #credits { background: rgba(43, 29, 51, .46); }
+#loading { background: linear-gradient(160deg, #ffe6b0, #ffc98b 55%, #ff9f80); z-index: 9; }
+
+.menu-card, .small-card, .load-card { background: var(--paper); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 0 10px 0 rgba(43, 29, 51, .85); padding: clamp(18px, 3.2vh, 34px) clamp(20px, 2.6vw, 38px); width: min(480px, 92vw); max-height: 94vh; animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.small-card { text-align: center; width: min(400px, 92vw); } .small-card.wide { width: min(520px, 92vw); } .small-card.left { text-align: left; }
+.load-card { text-align: center; width: min(380px, 90vw); }
+@keyframes pop { from { transform: translateY(18px) scale(.94); opacity: 0; } }
+
+.kicker { font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-d); }
+.logo { font-family: 'Baloo', 'Cairo', sans-serif; font-weight: 800; font-size: clamp(54px, 9vh, 88px); line-height: .92; margin: 4px 0 8px; letter-spacing: -.02em; color: var(--ink); text-shadow: 4px 4px 0 var(--amber); }
+.logo span { color: var(--teal); text-shadow: 4px 4px 0 var(--ink); }
+.logo.small { font-size: 52px; margin-bottom: 18px; }
+h2 { font-family: 'Baloo', sans-serif; font-size: 40px; line-height: 1; margin: 6px 0 14px; }
+.lead { font-size: 15.5px; line-height: 1.45; margin: 0 0 clamp(10px, 2vh, 18px); color: #4a3a50; font-weight: 600; }
+.field { margin-bottom: clamp(8px, 1.6vh, 14px); } .field label { display: block; font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-weight: 700; font-size: 13.5px; padding: 7px 13px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; transition: transform .12s; }
+.seg button:hover { transform: translateY(-2px); } .seg button.on { background: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--ink); }
+button.primary { font-family: 'Baloo', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; width: 100%; padding: 13px 20px 15px; margin-top: 6px; border-radius: 18px; border: 3px solid var(--ink); background: var(--amber); color: var(--ink); cursor: pointer; box-shadow: 0 6px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+button.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); } button.primary:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+button.ghost { font: inherit; font-weight: 800; font-size: 15px; width: 100%; margin-top: 14px; padding: 10px; border-radius: 14px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+button.ghost:hover { background: #fff; }
+button.link { font: inherit; font-weight: 800; color: var(--teal-d); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: clamp(12px, 2.2vh, 20px); font-size: 12.5px; font-weight: 600; color: #4a3a50; }
+kbd { display: inline-block; min-width: 22px; text-align: center; font: 700 11.5px 'Cairo', sans-serif; padding: 1px 6px; margin-right: 3px; border-radius: 6px; border: 2px solid var(--ink); border-bottom-width: 3px; background: #fff; }
+.credit { font-size: 11px; line-height: 1.4; color: var(--muted); margin: clamp(10px, 2vh, 16px) 0 0; }
+.bar { height: 14px; border-radius: 999px; border: 3px solid var(--ink); background: #fff; overflow: hidden; } .bar i { display: block; height: 100%; width: 5%; background: var(--teal); transition: width .3s; }
+#loadtext { font-weight: 700; margin: 12px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 16px; }
+.stats div { border: 2px solid var(--ink); border-radius: 16px; padding: 10px 6px 8px; background: #fff; }
+.stats b { display: block; font-family: 'Baloo', sans-serif; font-size: 38px; line-height: 1; color: var(--teal-d); } .stats span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+#credits ul { padding-left: 18px; line-height: 1.7; font-size: 14px; } #credits p { font-size: 14px; line-height: 1.5; }
+@media (max-height: 700px) { .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-card, .small-card, .load-card { animation: none; } }
