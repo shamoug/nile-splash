@@ -1,0 +1,14 @@
+{
+  "name": "nile-splash",
+  "version": "0.1.00",
+  "description": "Nile Splash: a 2D paint-blaster battle royale on a real map of central Khartoum. Runs in the browser, on this computer only.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "map:fetch": "node tools/fetch-osm.mjs",
+    "map:bake": "node tools/bake-map.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "simtest": "node tools/simtest.mjs"
+  }
+}

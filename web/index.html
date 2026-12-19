@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nile Splash</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "pixi.js": "./vendor/pixi@8.23.0/pixi.min.mjs",
+  "earcut": "./vendor/earcut@3.2.5/earcut.js",
+  "zzfx": "./vendor/zzfx@1.4.0/ZzFX.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<canvas id="hud"></canvas>
+
+<div id="loading" class="screen show"><div class="load-card"><div class="logo small">Nile <span>Splash</span></div><div class="bar"><i id="loadbar"></i></div><p id="loadtext">Unrolling the map of Khartoum…</p></div></div>
+
+<div id="menu" class="screen">
+  <div class="menu-card">
+    <div class="kicker">A paint battle in the heart of Khartoum</div>
+    <h1 class="logo">Nile <span>Splash</span></h1>
+    <p class="lead">Sixteen players. One haboob closing in. The last one still dry wins.</p>
+    <div class="field"><label>Where to play</label><div class="seg" id="district"></div></div>
+    <div class="field"><label>Rivals</label><div class="seg" id="difficulty"><button data-v="easy">Relaxed</button><button data-v="normal" class="on">Lively</button><button data-v="hard">Fierce</button></div></div>
+    <button id="play" class="primary">Play</button>
+    <div class="keys">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span><span><kbd>Mouse</kbd> aim and spray</span><span><kbd>Space</kbd> dash</span>
+      <span><kbd>R</kbd> refill</span><span><kbd>E</kbd> swap blaster</span><span><kbd>Q</kbd> or <kbd>1</kbd> <kbd>2</kbd> switch</span><span><kbd>M</kbd> sound</span><span><kbd>Esc</kbd> pause</span>
+    </div>
+    <p class="credit">Map data © OpenStreetMap contributors, available under the Open Database License (openstreetmap.org/copyright). <button id="about" class="link">Credits</button></p>
+  </div>
+</div>
+
+<div id="pause" class="screen"><div class="small-card"><h2>Paused</h2><button id="resume" class="primary">Keep playing</button><button id="quit" class="ghost">Back to the menu</button></div></div>
+
+<div id="result" class="screen">
+  <div class="small-card wide">
+    <div class="kicker" id="res-kicker">Match over</div>
+    <h2 id="res-title">You won</h2>
+    <div class="stats"><div><b id="res-place">1</b><span>place of 16</span></div><div><b id="res-splats">0</b><span>splats</span></div><div><b id="res-time">0:00</b><span>stayed dry</span></div></div>
+    <p id="res-line" class="lead"></p>
+    <button id="again" class="primary">Play again</button><button id="tomenu" class="ghost">Back to the menu</button>
+  </div>
+</div>
+
+<div id="credits" class="screen"><div class="small-card wide left">
+  <h2>Credits</h2>
+  <p>Nile Splash is a playful, non-violent paint game. Its teams and characters are made up. The map shows central Khartoum as mapped before 2023; government and security buildings are plain grey blocks and take no part in the game.</p>
+  <ul>
+    <li><b>Map data</b> © OpenStreetMap contributors, Open Database License</li>
+    <li><b>PixiJS 8.23.0</b> graphics engine, MIT licence</li>
+    <li><b>earcut 3.2.5</b> shape triangulation, ISC licence</li>
+    <li><b>ZzFX 1.4.0</b> sound synthesiser by Frank Force, MIT licence</li>
+    <li><b>Baloo Bhaijaan 2</b> and <b>Cairo</b> typefaces, SIL Open Font License 1.1</li>
+  </ul>
+  <p>Everything runs on this computer. The game sends nothing anywhere.</p>
+  <button id="closecredits" class="primary">Close</button>
+</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
